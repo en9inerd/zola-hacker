@@ -251,8 +251,8 @@ hr {
 
 .btn {
   display: inline-block;
-  background: -webkit-linear-gradient(
-    top,
+  background: linear-gradient(
+    to bottom,
     rgba(40, 40, 40, 0.3),
     rgba(35, 35, 35, 0.3) 50%,
     rgba(10, 10, 10, 0.3) 50%,
@@ -273,8 +273,8 @@ hr {
 }
 
 .btn:hover {
-  background: -webkit-linear-gradient(
-    top,
+  background: linear-gradient(
+    to bottom,
     rgba(40, 40, 40, 0.6),
     rgba(35, 35, 35, 0.6) 50%,
     rgba(10, 10, 10, 0.8) 50%,
@@ -292,7 +292,7 @@ hr {
 
 .btn-github .icon {
   opacity: 0.6;
-  background: url("/images/blacktocat.png") 0 0 no-repeat;
+  background: url("images/blacktocat.png") 0 0 no-repeat;
 }
 
 /* Links

@@ -1,8 +1,7 @@
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="shortcut icon" type="image/png" sizes="32x32" href="{{ get_url(path="/favicon-32x32.png") }}">
-{% if config.generate_feeds %}<link rel="alternate" type="application/atom+xml" title="Atom feed" href="{{ get_url(path="/atom.xml") }}">{% endif %}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path="/favicon-32x32.png") }}">
+{% if config.generate_feeds %}{% for feed in config.feed_filenames %}{% set kind = "rss" if feed is ending_with(pat="rss.xml") else "atom" %}<link rel="alternate" type="application/{{ kind }}+xml" title="{{ "RSS" if kind == "rss" else "Atom" }} feed" href="{{ get_url(path=feed) }}">{% endfor %}{% endif %}
 {% include "partials/head/css.html" -%}
 {% include "partials/head/theme-colors.html" -%}
 {% include "partials/head/js.html" -%}

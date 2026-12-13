@@ -2,8 +2,8 @@
 
 {%- block seo %}
   {{- super() }}
-  {%- set title = page.title | default(value="Tags") %}
-  {%- set description = page.description | default(value="List of tags") %}
+  {%- set title = page.title or "Tags" %}
+  {%- set description = page.description or "List of tags" %}
 
   {%- if config.title %}
     {%- set title_addition = title_separator ~ config.title %}
@@ -18,7 +18,7 @@
 {%- set tags = get_taxonomy(kind="tags") %}
 {%- set sorted_tags = tags.items | sort(attribute="name") %}
 <div class="header-container">
-  <h2>{{ page.title }}</h2>
+  <h2>{{ title }}</h2>
 </div>
 <div class="page-info">
   <span>[

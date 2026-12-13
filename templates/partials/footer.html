@@ -6,9 +6,12 @@
   </a>
 </p>
 {%- endif -%}
-{%- set section = get_section(path="posts/_index.md") -%}
-{%- set earliest_post = section.pages | last -%}
+{%- set current_date = now() | date(format="%Y") -%}
+{%- set section = get_section(path="posts/_index.md", allow_missing=true) -%}
+{%- set earliest_post = section.pages | last if section else none -%}
+{%- if earliest_post and earliest_post.date -%}
 {%- set earliest_date = earliest_post.date | date(format="%Y") -%}
-{% set current_date = now() | date(format="%Y") %}
-<span class="copyright">&copy; {{ earliest_date }}{% if earliest_date != current_date %} - {{ current_date }}{% endif %} {{
-  config.author }}</span>
+{%- else -%}
+{%- set earliest_date = current_date -%}
+{%- endif %}
+<span class="copyright">&copy; {{ earliest_date }}{% if earliest_date != current_date %} - {{ current_date }}{% endif %}{% if config.author %} {{ config.author }}{% endif %}</span>

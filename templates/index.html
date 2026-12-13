@@ -22,11 +22,12 @@
 
 {%- block content %}
 <div class="pages">
-  {%- for page in paginator.pages %}
+  {%- set pages = paginator.pages if paginator is defined else section.pages %}
+  {%- for page in pages %}
     {{<page_in_list page config />}}
   {%- endfor %}
 </div>
-{%- if paginator.total_pages > 1 %}
+{%- if paginator is defined and paginator.total_pages > 1 %}
 <div class="pagination">
   {%- if paginator.previous %}
   <a href="{{ paginator.previous | safe }}" class="previous-page">&lt;-- Previous</a>

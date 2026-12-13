@@ -10,18 +10,18 @@
   {%- elif page.title %}
     {%- set title = page.title %}
   {%- else %}
-    {%- set title = config.title %}
+    {%- set title = config.title or "" %}
   {%- endif %}
 
   {%- if page.relative_path is starting_with(pat="posts/") %}
-    {%- set description = page.content | spaceless | striptags | truncate(length=200) %}
-    {%- set type = "article" %}
-  {%- else %}
     {%- if page.description %}
       {%- set description = page.description %}
     {%- else %}
-      {%- set description = config.description %}
+      {%- set description = (page.summary or page.content) | striptags | split(pat="\n") | join(sep=" ") | trim | truncate(length=200) %}
     {%- endif %}
+    {%- set type = "article" %}
+  {%- else %}
+    {%- set description = page.description or "" %}
     {%- set type = "website" %}
   {%- endif %}
   
@@ -54,9 +54,11 @@
       {%- endif %}
       {%- endfor %} ]
     </span>{% endif %}
+    {%- if page.date %}
     <time class="page-time smaller" datetime="{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z") }}">
       {{<page_timestamp page config />}}
     </time>
+    {%- endif %}
   </div>
   {%- endif %}
   <div class="entry">
